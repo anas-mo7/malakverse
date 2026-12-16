@@ -1,0 +1,49 @@
+{
+  "id": "./",
+  "name": "MALAKVERSE",
+  "short_name": "MALAKVERSE",
+  "description": "عالم ثلاثي الأبعاد خاص بين اتنين: عالم أنس، عالم ملاك، ومجرتنا.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "orientation": "any",
+  "background_color": "#05040c",
+  "theme_color": "#05040c",
+  "lang": "ar",
+  "dir": "rtl",
+  "categories": [
+    "social",
+    "games",
+    "lifestyle"
+  ],
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "./icon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
