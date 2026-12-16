@@ -2,7 +2,7 @@
  * Phase 1: caches the built app shell so the app opens offline.
  * Push handlers exist but no push subscription is created until the backend
  * (Supabase + VAPID keys) is configured - see docs/TEST-REPORT.md. */
-const VERSION = 'mv-v1';
+const VERSION = 'mv-v2';
 const SHELL = `${VERSION}-shell`;
 const RUNTIME = `${VERSION}-runtime`;
 
@@ -34,7 +34,9 @@ self.addEventListener('fetch', (event) => {
   // Navigations: network first, fall back to the cached shell (offline support).
   if (req.mode === 'navigate') {
     event.respondWith(
-      fetch(req)
+      // no-store: the shell must never come from the HTTP cache, or a new
+      // build keeps pointing at the old hashed bundle
+      fetch(req, { cache: 'no-store' })
         .then((res) => {
           const copy = res.clone();
           caches.open(SHELL).then((c) => c.put('./index.html', copy));
@@ -43,6 +45,12 @@ self.addEventListener('fetch', (event) => {
         .catch(() => caches.match('./index.html').then((r) => r || caches.match('./')))
     );
     return;
+  }
+
+  // The worker itself is never cached: a stale worker is what pins an old build.
+  if (url.pathname.endsWith('/sw.js')) {
+    event.respondWith(fetch(req, { cache: 'no-store' }))
+    return
   }
 
   // Static assets: cache first, then network (hashed filenames make this safe).
